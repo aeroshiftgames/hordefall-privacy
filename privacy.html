@@ -15,115 +15,165 @@
 <p class="sub">Hordefall: Zombie Survivor (Android, package <code>com.aeroshiftgames.zombiesurvivor</code>)</p>
 <p><strong>Developer and data controller:</strong> AeroShift Games ("we")<br>
 <strong>Contact:</strong> <a href="mailto:aeroshiftgames@gmail.com">aeroshiftgames@gmail.com</a><br>
-<strong>Effective date:</strong> 26 October 2026</p>
+<strong>Effective date:</strong> 5 December 2026</p>
 
 <h2>1. Summary</h2>
 <ul>
-<li>We do not run servers for the game and do not receive your personal data.</li>
-<li>Your progress is stored on your phone (and, if you allow it, in Android's backup to your Google account).</li>
-<li>Ads are shown by <strong>Unity Ads</strong>, which collects device data to show and measure ads.</li>
-<li>Purchases are processed by <strong>Google Play</strong>; we never see your payment details.</li>
+<li>We run no servers of our own. Your progress is saved on your phone and, when you are signed in to
+<strong>Google Play Games</strong>, a copy is kept in your Google account so that it comes back on a new phone.</li>
+<li>Google Play Games also shows your scores on two <strong>leaderboards</strong>.</li>
+<li>We use Google's <strong>Firebase</strong> to see how the game is played and to find crashes. It uses a random
+app-instance identifier, never your name or your advertising ID.</li>
+<li>Ads are shown through <strong>Unity LevelPlay</strong> and its ad networks, which collect device data to show and measure ads.
+In the EEA, the UK and Switzerland the game asks whether ads may be personalised.</li>
+<li>Purchases and the VIP subscription are processed by <strong>Google Play</strong>; we never see your payment details.</li>
 </ul>
 
-<h2>2. What the game itself stores</h2>
-<p>Hordefall has no accounts, no sign-in, no chat, no friend lists and no analytics or crash reporting of its own.
-Your progress (currencies, levels, unlocked items, records, settings) and the receipts of your purchases are saved in the
-game's private storage on your device and are not sent to us.</p>
-<p>Android's own <strong>app backup</strong> is enabled for the game: if backup is turned on in your phone's settings,
-Android may copy the game's save to your Google account so that your progress comes back when you reinstall the game
-or move to a new phone. That copy is made and kept by Google under your Google account; we do not receive it.
-You can turn backup off, or delete backups, in your Android and Google account settings.</p>
+<h2>2. What is stored on your phone</h2>
+<p>Your progress (currencies, levels, unlocked items, records, settings) and the receipts of your purchases are saved in the
+game's private storage on your device. The game has no chat and no friend lists.</p>
+<p>Android's own <strong>app backup</strong> is enabled for the game: if backup is turned on in your phone's settings, Android may
+copy the game's save to your Google account. That copy is made and kept by Google; we do not receive it. You can turn backup off,
+or delete backups, in your Android and Google account settings.</p>
 
-<h2>3. Advertising (Unity Ads)</h2>
-<p>The game shows ads through <strong>Unity Ads</strong>, a service of Unity Technologies, which acts as an independent
-controller of the data it collects. To show, cap, measure and protect ads against fraud, Unity Ads may collect from your device:
-your advertising ID, device model, operating system and language, IP address (used to estimate an approximate location,
-not your precise location), app and ad interactions, and similar technical data. Unity's privacy policy:
-<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">unity.com/legal/game-player-and-app-user-privacy-policy</a>.</p>
+<h2>3. Google Play Games: sign-in, leaderboards and the cloud save</h2>
+<p>When the game starts it signs you in to <strong>Google Play Games Services</strong> automatically, with the Play Games profile
+on your phone (if you have none, nothing happens). Through it:</p>
 <ul>
-<li><strong>Consent (EEA, UK, Switzerland):</strong> before any personalised ad, Unity Ads asks for your consent itself.
-You can decline; ads may then still appear, but without personalisation.</li>
-<li><strong>Changing your mind:</strong> during any ad, tap the Unity data-privacy icon to opt out, see or delete
-the data Unity holds. You can also reset or delete your advertising ID, or opt out of personalised ads, in your Android settings.</li>
-<li><strong>Your choice:</strong> rewarded ads (for example "watch an ad to revive") are always optional. Buying
-<em>Remove Ads</em> turns off the ads shown between runs.</li>
+<li><strong>Leaderboards:</strong> your best Endless wave and your total zombies killed are sent to Google and shown on the
+game's leaderboards with your Play Games name and avatar, to the players your Play Games visibility settings allow.</li>
+<li><strong>Cloud save:</strong> a copy of your save (the same progress as above) is stored in a hidden app folder of your
+Google Drive that only this game can read. It is updated after each run and when you leave the game, and it brings your
+progress back when you install the game on a new phone.</li>
 </ul>
-<p>We do not sell your personal information and we do not receive the data Unity collects; we receive only aggregate,
-non-identifying reports (for example how many ads were shown).</p>
+<p>Google processes this data under its <a href="https://policies.google.com/privacy">privacy policy</a>. We do not receive your
+e-mail address. You can sign out, hide your activity or delete your Play Games data in the Play Games app or in your Google account
+settings.</p>
 
-<h2>4. Purchases (Google Play)</h2>
-<p>In-app purchases are processed entirely by <strong>Google Play</strong> under Google's terms and
-<a href="https://policies.google.com/privacy">privacy policy</a>. We never see your name, e-mail or payment details.
-Google tells the game which product was bought and gives it a signed receipt; the game checks that signature
-on your device (to stop fake purchases) and keeps the receipt only there. Refunds are handled by Google Play.</p>
-
-<h2>5. Permissions</h2>
+<h2>4. Analytics, crash reports and remote settings (Firebase)</h2>
+<p>The game uses <strong>Google Analytics for Firebase</strong>, <strong>Firebase Crashlytics</strong> and
+<strong>Firebase Remote Config</strong>, services of Google that process the data on our behalf.</p>
 <ul>
-<li><strong>Internet / network state</strong> - to load ads and to process purchases.</li>
+<li><strong>Analytics:</strong> what happens in the game - a run starting and ending (game mode, stage, operator, waves reached,
+time survived, kills, what killed you, won or lost), purchases completed or failed (which product and, as Google Play reports a completed one, its price and currency),
+rewarded ads watched, your account level, the number of runs played, whether you have ever made a purchase and whether VIP is active - together
+with the app version, device model, operating system, language, and the country estimated from your IP address. We use it to balance
+the game and to see where players get stuck. <strong>The advertising ID is not collected</strong> by Firebase, and the ad-related
+signals (ad storage, ad user data, ad personalisation) stay off unless you allow personalised ads.</li>
+<li><strong>Crash reports:</strong> when the game crashes or hits an error, a report with the technical details (where in the code,
+device model, operating system, app version, memory state, the game mode and operator in use) is sent to Crashlytics so we can fix it.</li>
+<li><strong>Remote settings:</strong> the game asks Firebase for a few settings (how often ads between runs may appear) so we can
+make ads less frequent without an update.</li>
+</ul>
+<p>These services identify your installation by a random identifier (the Firebase installation / app instance ID), not by your name.
+Clearing the game's data or reinstalling it starts a new identifier. Event-level analytics data is kept for at most 14 months; crash
+reports for at most 90 days. Google's information on how it uses data from apps that use its services:
+<a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
+
+<h2>5. Advertising (Unity LevelPlay and its networks)</h2>
+<p>The game shows ads through <strong>Unity LevelPlay</strong> (Unity Technologies / ironSource), which picks, for each ad, one of
+these networks: <strong>ironSource Ads</strong> and <strong>Unity Ads</strong> (Unity), <strong>Liftoff Monetize</strong> (formerly
+Vungle) and <strong>InMobi</strong>. Each acts as an independent controller of the data it collects. To show, cap, measure and protect
+ads against fraud they may collect from your device: your advertising ID, Google's app set ID, device model, operating system and
+language, IP address (used to estimate an approximate location, not your precise location), app and ad interactions, and similar
+technical data.</p>
+<ul>
+<li><strong>The ad privacy question (EEA, UK, Switzerland):</strong> before the first ad, the game asks whether ads may be personalised;
+"No thanks" and "Yes" are equal choices. Your answer is passed to LevelPlay and its networks (and to Firebase). You can change it at any
+time in <em>Settings &gt; Account &gt; Ad privacy</em>.</li>
+<li><strong>Elsewhere, and everywhere:</strong> you can reset or delete your advertising ID, or opt out of personalised ads, in your
+Android settings.</li>
+<li><strong>Your choice:</strong> rewarded ads (for example "watch an ad to revive") are always optional. Buying <em>Remove Ads</em> (or an
+active VIP subscription) turns off the ads shown between runs.</li>
+</ul>
+<p>Their privacy policies: Unity and ironSource -
+<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">unity.com/legal/game-player-and-app-user-privacy-policy</a>;
+Liftoff - <a href="https://liftoff.io/privacy-policy/">liftoff.io/privacy-policy</a>;
+InMobi - <a href="https://www.inmobi.com/privacy-policy">inmobi.com/privacy-policy</a>.
+We do not sell your personal information and we do not receive the data these networks collect; we receive only aggregate reports
+(for example how many ads were shown and what they earned).</p>
+
+<h2>6. Purchases and the VIP subscription (Google Play)</h2>
+<p>In-app purchases and the monthly VIP subscription are processed entirely by <strong>Google Play</strong> under Google's terms and
+<a href="https://policies.google.com/privacy">privacy policy</a>. We never see your name, e-mail or payment details. Google tells the game
+which product was bought and gives it a signed receipt; the game checks that signature on your device (to stop fake purchases) and keeps
+the receipt there. Which product was bought is also counted by our analytics (section 4). You can cancel the subscription at any time in
+Google Play (<em>Payments &amp; subscriptions</em>). Refunds are handled by Google Play.</p>
+
+<h2>7. Reminders (notifications)</h2>
+<p>When you leave the game it may schedule a few reminders on your phone (for example that the daily supply drop is waiting). They are
+created on the device itself; no server sends them and no data leaves your phone for them. On Android 13 and later the game asks for
+permission once; you can turn them off at any time in Android's settings for the game.</p>
+
+<h2>8. Permissions</h2>
+<ul>
+<li><strong>Internet / network state</strong> - for ads, purchases, Play Games, the cloud save and Firebase.</li>
 <li><strong>Billing</strong> - to make purchases through Google Play.</li>
-<li><strong>Advertising ID</strong> - used by Unity Ads as described above.</li>
+<li><strong>Advertising ID</strong> - used by the ad networks as described in section 5 (not by Firebase).</li>
+<li><strong>Notifications</strong> - for the reminders in section 7.</li>
 <li><strong>Vibrate</strong> - for vibration, which you can turn off in Settings.</li>
 </ul>
-<p>Google's and Unity's libraries also add standard technical permissions (for example keeping the device awake while a task finishes,
-scheduling background work, and Android's privacy-preserving ad services for ad measurement). None of them gives access to your personal
-content. The game does not ask for your precise location, camera, microphone, contacts, photos or files.</p>
-<p><strong>Links that leave the game:</strong> The "RATE IT" button opens the game's Google Play page, and this policy and the terms open
-in your browser. Those pages are run by Google and GitHub under their own privacy policies.</p>
+<p>Google's and the ad networks' libraries also add standard technical permissions (for example keeping the device awake while a task
+finishes, scheduling background work, and Android's privacy-preserving ad services for ad measurement). None of them gives access to your
+personal content. The game does not ask for your precise location, camera, microphone, contacts, photos or files.</p>
+<p><strong>Links that leave the game:</strong> the "RATE IT" button opens the game's Google Play page, and this policy and the terms open in
+your browser. Those pages are run by Google and GitHub under their own privacy policies.</p>
 
-<h2>6. Legal bases (EEA / UK) and KVKK (Türkiye)</h2>
-<p>The game itself processes no personal data on our side. For ads, the legal basis is your <strong>consent</strong> for
-personalised advertising, and Unity's legitimate interest for showing non-personalised ads, measuring them and preventing fraud,
-as explained in Unity's policy. This data is collected automatically by the Unity Ads SDK while ads are requested and shown.
-For purchases, it is the performance of the contract between you and Google Play.
-The same applies to users in Türkiye under the Personal Data Protection Law No. 6698 (KVKK); where data is transferred
-abroad by Unity or Google, it is under their safeguards and, where required, your explicit consent.</p>
-
-<h2>7. Your rights</h2>
-<p>Depending on where you live (for example under the GDPR, UK GDPR, KVKK or US state privacy laws), you may have the right to
-access, correct, delete or move your data, to object to or restrict its processing, to withdraw consent at any time, and to
-complain to your data protection authority (in Türkiye, the Kişisel Verileri Koruma Kurumu). Because we hold no personal data
-about you, requests about ad data are best made to Unity through the in-ad privacy icon or Unity's policy, and about purchases
-to Google. You can always write to us and we will help.</p>
-<p><strong>US residents (for example California):</strong> we do not sell personal information. Showing personalised ads through
-Unity may count as "sharing" for targeted advertising under some state laws; you can opt out at any time by deleting or resetting your
-advertising ID or turning off ad personalisation in your Android settings, or through the Unity privacy icon in any ad. We do not
-process sensitive personal information.</p>
-
-<h2 id="delete">8. Retention and deleting your data</h2>
-<p>The game's data stays on your device until you clear the app's data or uninstall the game, which deletes it.
-A backup Android made of it lives in your Google account until you delete it there. Unity and Google keep their data
-for the periods stated in their own policies.</p>
-<p><strong>How to request deletion (Hordefall: Zombie Survivor, by AeroShift Games):</strong></p>
+<h2>9. Legal bases (EEA / UK) and KVKK (Türkiye)</h2>
 <ul>
-<li><strong>Your game progress:</strong> in Android, open Settings &gt; Apps &gt; Hordefall &gt; Storage &gt; Clear data, or
-uninstall the game. This deletes your progress, settings and purchase records kept on the device at once. To delete
-the Android backup too, delete it in your Google account (Google Drive &gt; Backups).</li>
-<li><strong>Advertising data held by Unity:</strong> during any ad, tap the Unity data-privacy icon and choose to delete
-your data, or reset or delete your advertising ID in your Android settings. Unity deletes the advertising ID, device
-information, approximate location and ad interaction data linked to it, as described in its privacy policy.</li>
-<li><strong>Or write to us</strong> at <a href="mailto:aeroshiftgames@gmail.com">aeroshiftgames@gmail.com</a> with the subject
-"Data deletion": we will pass your request to Unity and answer within 30 days. We hold no data about you ourselves.</li>
-<li><strong>What may be kept:</strong> Google keeps your purchase records as its own policy and the law require
-(for example for tax and refunds); Unity may keep data it must keep by law, for the periods in its policy.</li>
+<li><strong>Your progress, the cloud save and leaderboards:</strong> performance of our agreement with you - giving you the game and its
+features.</li>
+<li><strong>Analytics, crash reports and remote settings:</strong> our legitimate interest in keeping the game working and fair, using
+pseudonymous data with no advertising ID. You can object at any time (section 10).</li>
+<li><strong>Personalised ads:</strong> your consent. Non-personalised ads, ad measurement and fraud prevention: the networks' and our
+legitimate interest in funding a free game, as their policies explain.</li>
+<li><strong>Purchases:</strong> performance of the contract between you and Google Play.</li>
+</ul>
+<p>The same applies to users in Türkiye under the Personal Data Protection Law No. 6698 (KVKK). The data is collected automatically by the
+software development kits listed above while you play; where it is transferred abroad (for example to the United States) by Google, Unity,
+Liftoff or InMobi, it is under their safeguards and, where required, your explicit consent.</p>
+
+<h2>10. Your rights</h2>
+<p>Depending on where you live (for example under the GDPR, UK GDPR, KVKK or US state privacy laws), you may have the right to access,
+correct, delete or move your data, to object to or restrict its processing, to withdraw consent at any time, and to complain to your data
+protection authority (in Türkiye, the Kişisel Verileri Koruma Kurumu). Write to us and we will help; requests about ad data can also be made
+to the networks directly through their policies above, and about purchases or Play Games to Google.</p>
+<p><strong>US residents (for example California):</strong> we do not sell personal information. Showing personalised ads may count as
+"sharing" for targeted advertising under some state laws; you can opt out at any time by deleting or resetting your advertising ID or turning
+off ad personalisation in your Android settings. We do not process sensitive personal information.</p>
+
+<h2 id="delete">11. Retention and deleting your data</h2>
+<p><strong>How to delete your data (Hordefall: Zombie Survivor, by AeroShift Games):</strong></p>
+<ul>
+<li><strong>Your progress, on the phone and in the cloud:</strong> in the game, <em>Settings &gt; Account &gt; Reset progress</em> erases your
+progress and, when you are signed in to Play Games, replaces the cloud copy with the empty profile. Clearing the app's data (Android
+<em>Settings &gt; Apps &gt; Hordefall &gt; Storage &gt; Clear data</em>) or uninstalling deletes everything on the phone.</li>
+<li><strong>The cloud save itself:</strong> in Google Drive on the web, <em>Settings &gt; Manage apps &gt; Hordefall &gt; Options &gt; Delete
+hidden app data</em>; or delete your Play Games data for the game in the Play Games app. Android's backup is deleted in your Google account
+(<em>Google Drive &gt; Backups</em>).</li>
+<li><strong>Analytics and crash data:</strong> clearing the game's data or reinstalling cuts your installation off from the earlier data (a new
+random identifier is made); the old data is deleted at the end of the retention periods in section 4. Or write to us and we will delete what
+can be linked to you.</li>
+<li><strong>Advertising data:</strong> reset or delete your advertising ID in your Android settings, and use the networks' own policies above to
+ask them to delete what they hold.</li>
+<li><strong>Or write to us</strong> at <a href="mailto:aeroshiftgames@gmail.com">aeroshiftgames@gmail.com</a> with the subject "Data deletion":
+we answer within 30 days.</li>
+<li><strong>What may be kept:</strong> Google keeps purchase records as its policy and the law require (for example for tax and refunds); the
+ad networks may keep data they must keep by law, for the periods in their policies.</li>
 </ul>
 
-<h2>9. International transfers and security</h2>
-<p>Unity and Google may process data on servers outside your country, including in the United States, under the safeguards
-described in their policies. The game sends nothing to us; communication with Unity and Google is encrypted by their SDKs.</p>
+<h2>12. International transfers and security</h2>
+<p>Google, Unity, Liftoff and InMobi may process data on servers outside your country, including in the United States, under the safeguards
+described in their policies. Communication with their services is encrypted by their software.</p>
 
-<h2>10. Children</h2>
-<p>The game is not directed at children under 13 and contains cartoon violence and blood. We do not knowingly collect personal
-information from children. If you believe a child has provided personal information, contact us and we will help remove it.</p>
+<h2>13. Children</h2>
+<p>The game is not directed at children under 13 and contains cartoon violence and blood. We do not knowingly collect personal information
+from children. If you believe a child has provided personal information, contact us and we will help remove it.</p>
 
-<h2>11. Future features</h2>
-<p>If we add features that process personal data - for example cloud saves, Google Play Games sign-in, leaderboards,
-notifications, analytics, crash reporting or other ad networks - we will update this policy <em>before</em> those features are
-released and, where the law requires it, ask for your consent in the game.</p>
+<h2>14. Changes</h2>
+<p>If this policy changes, the new version will be published at this address with a new effective date, before the change reaches the game.</p>
 
-<h2>12. Changes</h2>
-<p>If this policy changes, the new version will be published at this address with a new effective date.</p>
-
-<h2>13. Contact</h2>
+<h2>15. Contact</h2>
 <p>Questions or requests about this policy: <a href="mailto:aeroshiftgames@gmail.com">aeroshiftgames@gmail.com</a></p>
 </section>
 
@@ -134,117 +184,169 @@ released and, where the law requires it, ask for your consent in the game.</p>
 <p class="sub">Hordefall: Zombie Survivor (Android, paket <code>com.aeroshiftgames.zombiesurvivor</code>)</p>
 <p><strong>Geliştirici ve veri sorumlusu:</strong> AeroShift Games ("biz")<br>
 <strong>İletişim:</strong> <a href="mailto:aeroshiftgames@gmail.com">aeroshiftgames@gmail.com</a><br>
-<strong>Yürürlük tarihi:</strong> 26 Ekim 2026</p>
+<strong>Yürürlük tarihi:</strong> 5 Aralık 2026</p>
 
 <h2>1. Özet</h2>
 <ul>
-<li>Oyun için sunucu çalıştırmıyoruz ve kişisel verilerinizi almıyoruz.</li>
-<li>İlerlemeniz telefonunuzda saklanır (izin verirseniz Android yedeğiyle Google hesabınızda da).</li>
-<li>Reklamları <strong>Unity Ads</strong> gösterir; reklam göstermek ve ölçmek için cihaz verisi toplar.</li>
-<li>Satın almaları <strong>Google Play</strong> yürütür; ödeme bilgilerinizi hiçbir zaman görmeyiz.</li>
+<li>Kendi sunucumuz yoktur. İlerlemeniz telefonunuzda saklanır. <strong>Google Play Oyunlar</strong>'a giriş yaptıysanız bir kopyası
+Google hesabınızda tutulur; yeni telefonda geri gelir.</li>
+<li>Google Play Oyunlar puanlarınızı iki <strong>liderlik tablosunda</strong> da gösterir.</li>
+<li>Oyunun nasıl oynandığını görmek ve çökmeleri bulmak için Google'ın <strong>Firebase</strong> hizmetini kullanırız. Firebase
+rastgele bir kurulum kimliği kullanır; adınızı ya da reklam kimliğinizi asla kullanmaz.</li>
+<li>Reklamlar <strong>Unity LevelPlay</strong> ve onun reklam ağları üzerinden gösterilir. Bu ağlar reklam göstermek ve ölçmek için
+cihaz verisi toplar. AEA, Birleşik Krallık ve İsviçre'de oyun, reklamların kişiselleştirilip kişiselleştirilmeyeceğini sorar.</li>
+<li>Satın almaları ve VIP aboneliğini <strong>Google Play</strong> yürütür; ödeme bilgilerinizi hiçbir zaman görmeyiz.</li>
 </ul>
 
-<h2>2. Oyunun kendisinin sakladıkları</h2>
-<p>Hordefall'da hesap, giriş, sohbet, arkadaş listesi ya da kendi analitiğimiz veya çökme raporlamamız yoktur. İlerlemeniz
-(para birimleri, seviyeler, açılan öğeler, rekorlar, ayarlar) ve satın alma makbuzlarınız cihazınızda, oyunun özel depolama
-alanında saklanır ve bize gönderilmez.</p>
-<p>Oyun için Android'in kendi <strong>uygulama yedeklemesi</strong> açıktır: telefonunuzun ayarlarında yedekleme açıksa Android,
-oyunu yeniden kurduğunuzda ya da yeni telefona geçtiğinizde ilerlemeniz geri gelsin diye oyunun kaydını Google hesabınıza
-kopyalayabilir. Bu kopyayı Google, Google hesabınız altında yapar ve saklar; bize ulaşmaz. Yedeklemeyi Android ve Google hesabı
+<h2>2. Telefonunuzda saklananlar</h2>
+<p>İlerlemeniz (para birimleri, seviyeler, açılan öğeler, rekorlar, ayarlar) ve satın alma makbuzlarınız cihazınızda, oyunun özel
+depolama alanında saklanır. Oyunda sohbet ve arkadaş listesi yoktur.</p>
+<p>Oyun için Android'in kendi <strong>uygulama yedeklemesi</strong> açıktır: telefonunuzun ayarlarında yedekleme açıksa Android, oyunun
+kaydını Google hesabınıza kopyalayabilir. Bu kopyayı Google yapar ve saklar; bize ulaşmaz. Yedeklemeyi Android ve Google hesabı
 ayarlarınızdan kapatabilir ya da yedekleri silebilirsiniz.</p>
 
-<h2>3. Reklamlar (Unity Ads)</h2>
-<p>Oyun reklamları, topladığı veriler bakımından bağımsız veri sorumlusu olan Unity Technologies'in hizmeti <strong>Unity Ads</strong>
-ile gösterir. Unity Ads reklamları göstermek, sınırlamak, ölçmek ve dolandırıcılığa karşı korumak için cihazınızdan reklam
-kimliğinizi, cihaz modelinizi, işletim sisteminizi ve dilinizi, IP adresinizi (kesin konum değil, yaklaşık konum tahmini için),
-uygulama ve reklam etkileşimlerinizi ve benzeri teknik verileri toplayabilir. Unity'nin gizlilik politikası:
-<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">unity.com/legal/game-player-and-app-user-privacy-policy</a>.</p>
+<h2>3. Google Play Oyunlar: giriş, liderlik tabloları ve bulut kaydı</h2>
+<p>Oyun açılırken telefonunuzdaki Play Oyunlar profiliyle <strong>Google Play Oyunlar Hizmetleri</strong>'ne otomatik olarak giriş yapar
+(profiliniz yoksa hiçbir şey olmaz). Bu hizmet üzerinden:</p>
 <ul>
-<li><strong>İzin (AEA, Birleşik Krallık, İsviçre):</strong> kişiselleştirilmiş herhangi bir reklamdan önce Unity Ads izninizi
-kendisi sorar. Reddedebilirsiniz; reklamlar yine görünebilir ama kişiselleştirilmeden.</li>
-<li><strong>Fikrinizi değiştirmek:</strong> herhangi bir reklam sırasında Unity'nin veri gizliliği simgesine dokunarak
-kişiselleştirmeyi kapatabilir, Unity'nin tuttuğu verileri görebilir ya da sildirebilirsiniz. Reklam kimliğinizi Android
-ayarlarından sıfırlayabilir, silebilir ya da kişiselleştirilmiş reklamları kapatabilirsiniz.</li>
-<li><strong>Sizin tercihiniz:</strong> ödüllü reklamlar (örneğin "reklam izle, diril") her zaman isteğe bağlıdır.
-<em>Reklamları Kaldır</em> satın alındığında koşular arasındaki reklamlar kapanır.</li>
+<li><strong>Liderlik tabloları:</strong> Sonsuz modda ulaştığınız en iyi dalga ve öldürdüğünüz toplam zombi sayısı Google'a gönderilir;
+Play Oyunlar adınız ve avatarınızla, Play Oyunlar görünürlük ayarlarınızın izin verdiği oyunculara gösterilir.</li>
+<li><strong>Bulut kaydı:</strong> kaydınızın bir kopyası (yukarıdaki ilerlemenin aynısı), Google Drive'ınızda yalnızca bu oyunun
+okuyabildiği gizli bir uygulama klasöründe saklanır. Her koşudan sonra ve oyundan çıkarken güncellenir; oyunu yeni bir telefona
+kurduğunuzda ilerlemenizi geri getirir.</li>
 </ul>
-<p>Kişisel verilerinizi satmayız ve Unity'nin topladığı verileri almayız; yalnızca kimseyi tanımlamayan toplu raporlar
-(örneğin kaç reklam gösterildiği) görürüz.</p>
+<p>Google bu verileri kendi <a href="https://policies.google.com/privacy">gizlilik politikası</a> altında işler. E-posta adresinizi almayız.
+Play Oyunlar uygulamasından ya da Google hesabı ayarlarınızdan çıkış yapabilir, etkinliğinizi gizleyebilir ya da Play Oyunlar
+verilerinizi silebilirsiniz.</p>
 
-<h2>4. Satın almalar (Google Play)</h2>
-<p>Uygulama içi satın almaları tamamen <strong>Google Play</strong>, Google'ın koşulları ve
-<a href="https://policies.google.com/privacy">gizlilik politikası</a> altında yürütür. Adınızı, e-postanızı ya da ödeme
-bilgilerinizi hiçbir zaman görmeyiz. Google oyuna hangi ürünün alındığını bildirir ve imzalı bir makbuz verir; oyun bu imzayı
-(sahte satın almaları önlemek için) cihazınızda kontrol eder ve makbuzu yalnızca orada tutar. İadeleri Google Play yürütür.</p>
-
-<h2>5. İzinler</h2>
+<h2>4. Analitik, çökme raporları ve uzaktan ayarlar (Firebase)</h2>
+<p>Oyun, Google'ın bizim adımıza veri işleyen hizmetleri <strong>Google Analytics for Firebase</strong>,
+<strong>Firebase Crashlytics</strong> ve <strong>Firebase Remote Config</strong>'i kullanır.</p>
 <ul>
-<li><strong>İnternet / ağ durumu</strong> - reklamları yüklemek ve satın almaları işlemek için.</li>
+<li><strong>Analitik:</strong> oyunda olanlar gönderilir. Bunlar:
+koşunun başlaması ve bitmesi (oyun modu, bölüm, operatör, ulaşılan dalga, hayatta kalma süresi, öldürme sayısı, sizi neyin
+öldürdüğü, kazanıp kazanmadığınız), tamamlanan ya da başarısız olan satın almalar (hangi ürün; tamamlananda Google Play'in bildirdiği fiyat ve para birimi),
+izlenen ödüllü reklamlar, hesap seviyeniz, oynanan koşu sayısı, hiç satın alma yapıp yapmadığınız ve VIP'in açık olup olmadığı. Bunlarla birlikte
+uygulama sürümü, cihaz modeli, işletim sistemi, dil ve IP adresinizden tahmin edilen ülke de gönderilir. Bunları oyunun dengesini
+ayarlamak ve oyuncuların nerede takıldığını görmek için kullanırız. <strong>Reklam kimliği Firebase tarafından toplanmaz.</strong>
+Reklamla ilgili sinyaller (reklam depolama, reklam kullanıcı verisi, reklam kişiselleştirme), kişiselleştirilmiş reklama izin
+vermediğiniz sürece kapalı kalır.</li>
+<li><strong>Çökme raporları:</strong> oyun çöktüğünde ya da bir hatayla karşılaştığında, düzeltebilmemiz için teknik ayrıntıları
+içeren bir rapor Crashlytics'e gönderilir. Rapordaki ayrıntılar: hatanın koddaki yeri, cihaz modeli, işletim sistemi, uygulama
+sürümü, bellek durumu, o an kullanılan oyun modu ve operatör.</li>
+<li><strong>Uzaktan ayarlar:</strong> oyun Firebase'den birkaç ayar ister (koşular arasındaki reklamların ne sıklıkla
+çıkabileceği). Böylece reklamları güncelleme yapmadan seyrekleştirebiliriz.</li>
+</ul>
+<p>Bu hizmetler kurulumunuzu adınızla değil, rastgele bir kimlikle (Firebase kurulum / uygulama örneği kimliği) tanır. Oyunun
+verilerini temizlemek ya da oyunu yeniden kurmak yeni bir kimlik oluşturur. Olay düzeyindeki analitik veriler en fazla 14 ay, çökme
+raporları en fazla 90 gün saklanır. Google'ın, hizmetlerini kullanan uygulamalardan gelen verileri nasıl kullandığı:
+<a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
+
+<h2>5. Reklamlar (Unity LevelPlay ve ağları)</h2>
+<p>Oyun reklamları <strong>Unity LevelPlay</strong> (Unity Technologies / ironSource) üzerinden gösterir. LevelPlay her reklam için şu
+ağlardan birini seçer: <strong>ironSource Ads</strong> ve <strong>Unity Ads</strong> (Unity), <strong>Liftoff Monetize</strong> (eski adıyla
+Vungle) ve <strong>InMobi</strong>. Her biri topladığı veriler bakımından bağımsız veri sorumlusudur. Reklamları göstermek, sınırlamak,
+ölçmek ve dolandırıcılığa karşı korumak için cihazınızdan şunları toplayabilirler:
+reklam kimliğiniz, Google'ın uygulama grubu kimliği (app set ID), cihaz modeliniz, işletim sisteminiz ve diliniz, IP adresiniz
+(kesin konum değil, yaklaşık konum tahmini için), uygulama ve reklam etkileşimleriniz ve benzeri teknik veriler.</p>
+<ul>
+<li><strong>Reklam gizliliği sorusu (AEA, Birleşik Krallık, İsviçre):</strong> oyun ilk reklamdan önce reklamların kişiselleştirilip
+kişiselleştirilmeyeceğini sorar; "Hayır, teşekkürler" ve "Evet" eşit seçeneklerdir. Yanıtınız LevelPlay'e, ağlarına ve Firebase'e
+iletilir. Yanıtınızı istediğiniz zaman <em>Ayarlar &gt; Hesap &gt; Reklam gizliliği</em>'nden değiştirebilirsiniz.</li>
+<li><strong>Başka yerlerde ve her yerde:</strong> reklam kimliğinizi Android ayarlarından sıfırlayabilir, silebilir ya da
+kişiselleştirilmiş reklamları kapatabilirsiniz.</li>
+<li><strong>Sizin tercihiniz:</strong> ödüllü reklamlar (örneğin "reklam izle, diril") her zaman isteğe bağlıdır. <em>Reklamları
+Kaldır</em>'ı satın almak (ya da etkin bir VIP aboneliği) koşular arasındaki reklamları kapatır.</li>
+</ul>
+<p>Gizlilik politikaları: Unity ve ironSource -
+<a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">unity.com/legal/game-player-and-app-user-privacy-policy</a>;
+Liftoff - <a href="https://liftoff.io/privacy-policy/">liftoff.io/privacy-policy</a>;
+InMobi - <a href="https://www.inmobi.com/privacy-policy">inmobi.com/privacy-policy</a>.
+Kişisel verilerinizi satmayız. Bu ağların topladığı verileri almayız; yalnızca toplu raporlar (örneğin kaç reklam gösterildiği ve ne
+kazandırdığı) görürüz.</p>
+
+<h2>6. Satın almalar ve VIP aboneliği (Google Play)</h2>
+<p>Uygulama içi satın almaları ve aylık VIP aboneliğini tamamen <strong>Google Play</strong>, Google'ın koşulları ve
+<a href="https://policies.google.com/privacy">gizlilik politikası</a> altında yürütür. Adınızı, e-postanızı ya da ödeme bilgilerinizi hiçbir
+zaman görmeyiz. Google oyuna hangi ürünün alındığını bildirir ve imzalı bir makbuz verir. Oyun bu imzayı sahte satın almaları önlemek için
+cihazınızda kontrol eder ve makbuzu orada tutar. Hangi ürünün alındığı analitiğimizde de sayılır (4. bölüm). Aboneliği istediğiniz zaman
+Google Play'den (<em>Ödemeler ve abonelikler</em>) iptal edebilirsiniz. İadeleri Google Play yürütür.</p>
+
+<h2>7. Hatırlatmalar (bildirimler)</h2>
+<p>Oyundan çıktığınızda oyun telefonunuzda birkaç hatırlatma planlayabilir (örneğin günlük ikmal kutusunun beklediğini). Bunlar cihazın
+kendisinde oluşturulur. Hiçbir sunucu göndermez ve bunlar için telefonunuzdan hiçbir veri çıkmaz. Android 13 ve sonrasında oyun bir kez
+izin ister. Bildirimleri istediğiniz zaman Android'in oyun ayarlarından kapatabilirsiniz.</p>
+
+<h2>8. İzinler</h2>
+<ul>
+<li><strong>İnternet / ağ durumu</strong> - reklamlar, satın almalar, Play Oyunlar, bulut kaydı ve Firebase için.</li>
 <li><strong>Faturalandırma</strong> - Google Play üzerinden satın alma için.</li>
-<li><strong>Reklam kimliği</strong> - yukarıda anlatıldığı gibi Unity Ads tarafından kullanılır.</li>
+<li><strong>Reklam kimliği</strong> - 5. bölümde anlatıldığı gibi reklam ağları tarafından kullanılır (Firebase tarafından değil).</li>
+<li><strong>Bildirimler</strong> - 7. bölümdeki hatırlatmalar için.</li>
 <li><strong>Titreşim</strong> - Ayarlar'dan kapatabileceğiniz titreşim için.</li>
 </ul>
-<p>Google ve Unity kütüphaneleri ayrıca standart teknik izinler ekler (örneğin bir işlem bitene kadar cihazı uyanık tutmak, arka plan
-işlerini zamanlamak ve reklam ölçümü için Android'in gizliliği koruyan reklam hizmetleri). Bunların hiçbiri kişisel içeriğinize erişim
-vermez. Oyun kesin konumunuzu, kameranızı, mikrofonunuzu, kişilerinizi, fotoğraflarınızı ya da dosyalarınızı istemez.</p>
+<p>Google'ın ve reklam ağlarının kütüphaneleri ayrıca standart teknik izinler ekler. Örneğin bir işlem bitene kadar cihazı uyanık tutmak,
+arka plan işlerini zamanlamak ve reklam ölçümü için Android'in gizliliği koruyan reklam hizmetleri. Bunların hiçbiri kişisel içeriğinize
+erişim vermez. Oyun kesin konumunuzu, kameranızı, mikrofonunuzu, kişilerinizi, fotoğraflarınızı ya da dosyalarınızı istemez.</p>
 <p><strong>Oyundan çıkan bağlantılar:</strong> "PUANLA" düğmesi oyunun Google Play sayfasını açar; bu politika ve kullanım şartları
 tarayıcınızda açılır. Bu sayfaları Google ve GitHub kendi gizlilik politikalarıyla işletir.</p>
 
-<h2>6. Hukuki dayanaklar (AEA / Birleşik Krallık) ve KVKK</h2>
-<p>Oyunun kendisi bizim tarafımızda kişisel veri işlemez. Reklamlarda hukuki dayanak, kişiselleştirilmiş reklam için
-<strong>açık rızanız</strong>; kişiselleştirilmemiş reklam gösterimi, ölçüm ve dolandırıcılık önleme için ise Unity
-politikasında açıklandığı üzere Unity'nin meşru menfaatidir. Bu veriler, reklamlar istenip gösterilirken Unity Ads SDK'sı tarafından
-otomatik yollarla toplanır. Satın almalarda dayanak, sizinle Google Play arasındaki
-sözleşmenin ifasıdır. Türkiye'deki kullanıcılar için 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında da durum
-aynıdır; verilerin Unity veya Google tarafından yurt dışına aktarılması, onların güvenceleri ve gerektiğinde açık rızanız
-ile olur.</p>
-
-<h2>7. Haklarınız</h2>
-<p>Yaşadığınız yere göre (örneğin GDPR, Birleşik Krallık GDPR'ı, KVKK'nın 11. maddesi ya da ABD eyalet gizlilik yasaları)
-verilerinize erişme, düzeltme, silme ve taşıma, işlenmesine itiraz etme veya kısıtlama, rızanızı istediğiniz zaman geri alma ve
-veri koruma otoritesine (Türkiye'de Kişisel Verileri Koruma Kurumu'na) şikâyette bulunma haklarınız olabilir. Hakkınızda kişisel
-veri tutmadığımız için reklam verilerine ilişkin talepler en iyi reklamdaki gizlilik simgesi ya da Unity politikası üzerinden
-Unity'ye, satın almalara ilişkin talepler Google'a yapılır. Bize her zaman yazabilirsiniz; yardımcı oluruz.</p>
-<p><strong>ABD'de yaşayanlar (örneğin Kaliforniya):</strong> kişisel bilgi satmayız. Unity üzerinden kişiselleştirilmiş reklam gösterimi
-bazı eyalet yasalarında hedefli reklam için "paylaşım" sayılabilir; reklam kimliğinizi silerek ya da sıfırlayarak, Android ayarlarından
-reklam kişiselleştirmeyi kapatarak ya da herhangi bir reklamdaki Unity gizlilik simgesiyle bundan istediğiniz zaman çıkabilirsiniz.
-Hassas kişisel veri işlemeyiz.</p>
-
-<h2 id="silme">8. Saklama süresi ve verilerin silinmesi</h2>
-<p>Oyunun verileri, uygulamanın verilerini temizleyene ya da oyunu kaldırana kadar cihazınızda kalır; bu işlemler onları siler.
-Android'in aldığı yedek, siz silene kadar Google hesabınızda kalır. Unity ve Google verilerini kendi politikalarında belirtilen
-sürelerce saklar.</p>
-<p><strong>Silme nasıl istenir (Hordefall: Zombie Survivor, AeroShift Games):</strong></p>
+<h2>9. Hukuki dayanaklar (AEA / Birleşik Krallık) ve KVKK</h2>
 <ul>
-<li><strong>Oyun ilerlemeniz:</strong> Android'de Ayarlar &gt; Uygulamalar &gt; Hordefall &gt; Depolama &gt; Verileri temizle'ye
-dokunun ya da oyunu kaldırın. İlerlemeniz, ayarlarınız ve cihazdaki satın alma kayıtları hemen silinir. Android yedeğini de
-silmek için Google hesabınızdan silin (Google Drive &gt; Yedekler).</li>
-<li><strong>Unity'deki reklam verileri:</strong> herhangi bir reklam sırasında Unity veri gizliliği simgesine dokunup verilerinizin
-silinmesini seçin ya da Android ayarlarından reklam kimliğinizi sıfırlayın veya silin. Unity, reklam kimliğini ve ona bağlı
-cihaz bilgilerini, yaklaşık konumu ve reklam etkileşimi verilerini kendi gizlilik politikasında anlatıldığı gibi siler.</li>
-<li><strong>Ya da bize yazın:</strong> <a href="mailto:aeroshiftgames@gmail.com">aeroshiftgames@gmail.com</a> adresine
-"Veri silme" konulu bir e-posta gönderin; isteğinizi Unity'ye iletir, 30 gün içinde yanıt veririz. Biz sizin hakkınızda hiçbir veri tutmayız.</li>
-<li><strong>Saklanabilecekler:</strong> Google satın alma kayıtlarınızı kendi politikası ve yasaların gerektirdiği kadar
-(örneğin vergi ve iade için) saklar; Unity yasa gereği tutması gereken verileri kendi politikasındaki sürelerce saklayabilir.</li>
+<li><strong>İlerlemeniz, bulut kaydı ve liderlik tabloları:</strong> sizinle aramızdaki sözleşmenin ifası, yani size oyunu ve
+özelliklerini sunmak.</li>
+<li><strong>Analitik, çökme raporları ve uzaktan ayarlar:</strong> oyunun çalışır ve adil kalmasındaki meşru menfaatimiz. Bunun için
+reklam kimliği içermeyen, takma adlı veriler kullanılır. İstediğiniz zaman itiraz edebilirsiniz (10. bölüm).</li>
+<li><strong>Kişiselleştirilmiş reklamlar:</strong> açık rızanız. Kişiselleştirilmemiş reklamlar, reklam ölçümü ve dolandırıcılık önleme
+için ise ağların ve bizim ücretsiz bir oyunu finanse etmedeki meşru menfaatimiz (politikalarında açıklandığı gibi).</li>
+<li><strong>Satın almalar:</strong> sizinle Google Play arasındaki sözleşmenin ifası.</li>
+</ul>
+<p>Türkiye'deki kullanıcılar için 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında da durum aynıdır. Veriler, siz oynarken
+yukarıda sayılan yazılım geliştirme kitleri tarafından otomatik yollarla toplanır. Verilerin Google, Unity, Liftoff veya InMobi tarafından
+yurt dışına (örneğin ABD'ye) aktarılması onların güvenceleriyle ve gerektiğinde açık rızanızla olur.</p>
+
+<h2>10. Haklarınız</h2>
+<p>Yaşadığınız yere göre (örneğin GDPR, Birleşik Krallık GDPR'ı, KVKK'nın 11. maddesi ya da ABD eyalet gizlilik yasaları) şu haklarınız
+olabilir: verilerinize erişme, düzeltme, silme ve taşıma; işlenmesine itiraz etme veya kısıtlama; rızanızı istediğiniz zaman geri alma;
+veri koruma otoritesine (Türkiye'de Kişisel Verileri Koruma Kurumu'na) şikâyette bulunma. Bize yazın, yardımcı olalım. Reklam verilerine
+ilişkin talepleri yukarıdaki politikalar üzerinden doğrudan ağlara da iletebilirsiniz. Satın almalar ya da Play Oyunlar ile ilgili
+talepler için Google'a başvurabilirsiniz.</p>
+<p><strong>ABD'de yaşayanlar (örneğin Kaliforniya):</strong> kişisel bilgi satmayız. Kişiselleştirilmiş reklam gösterimi bazı eyalet
+yasalarında hedefli reklam için "paylaşım" sayılabilir. Reklam kimliğinizi silerek ya da sıfırlayarak veya Android ayarlarından reklam
+kişiselleştirmeyi kapatarak bundan istediğiniz zaman çıkabilirsiniz. Hassas kişisel veri işlemeyiz.</p>
+
+<h2 id="silme">11. Saklama süresi ve verilerin silinmesi</h2>
+<p><strong>Verileriniz nasıl silinir (Hordefall: Zombie Survivor, AeroShift Games):</strong></p>
+<ul>
+<li><strong>İlerlemeniz, telefonda ve bulutta:</strong> oyunda <em>Ayarlar &gt; Hesap &gt; İlerlemeyi sıfırla</em>, ilerlemenizi siler.
+Play Oyunlar'a giriş yaptıysanız buluttaki kopyanın yerine boş profili koyar. Uygulamanın verilerini temizlemek (Android'de <em>Ayarlar &gt;
+Uygulamalar &gt; Hordefall &gt; Depolama &gt; Verileri temizle</em>) ya da oyunu kaldırmak telefondaki her şeyi siler.</li>
+<li><strong>Bulut kaydının kendisi:</strong> web'de Google Drive'da <em>Ayarlar &gt; Uygulamaları yönet &gt; Hordefall &gt; Seçenekler &gt;
+Gizli uygulama verilerini sil</em>; ya da Play Oyunlar uygulamasından oyunun Play Oyunlar verilerini silin. Android yedeği Google
+hesabınızdan silinir (<em>Google Drive &gt; Yedekler</em>).</li>
+<li><strong>Analitik ve çökme verileri:</strong> oyunun verilerini temizlemek ya da oyunu yeniden kurmak, kurulumunuzun eski verilerle bağını
+koparır (yeni bir rastgele kimlik oluşur). Eski veriler 4. bölümdeki sürelerin sonunda silinir. Ya da bize yazın; sizinle
+ilişkilendirilebilenleri sileriz.</li>
+<li><strong>Reklam verileri:</strong> Android ayarlarından reklam kimliğinizi sıfırlayın ya da silin. Ağların tuttuğu verilerin silinmesini
+yukarıdaki politikaları üzerinden isteyin.</li>
+<li><strong>Ya da bize yazın:</strong> <a href="mailto:aeroshiftgames@gmail.com">aeroshiftgames@gmail.com</a> adresine "Veri silme" konulu
+bir e-posta gönderin; 30 gün içinde yanıt veririz.</li>
+<li><strong>Saklanabilecekler:</strong> Google satın alma kayıtlarını kendi politikası ve yasaların gerektirdiği kadar (örneğin vergi ve iade
+için) saklar. Reklam ağları yasa gereği tutmaları gereken verileri kendi politikalarındaki sürelerce saklayabilir.</li>
 </ul>
 
-<h2>9. Yurt dışına aktarım ve güvenlik</h2>
-<p>Unity ve Google verileri, ABD dahil ülkeniz dışındaki sunucularda, kendi politikalarında anlatılan güvencelerle işleyebilir.
-Oyun bize hiçbir şey göndermez; Unity ve Google ile iletişim onların SDK'ları tarafından şifrelenir.</p>
+<h2>12. Yurt dışına aktarım ve güvenlik</h2>
+<p>Google, Unity, Liftoff ve InMobi verileri ABD dahil ülkeniz dışındaki sunucularda, kendi politikalarında anlatılan güvencelerle işleyebilir.
+Hizmetleriyle iletişim, onların yazılımları tarafından şifrelenir.</p>
 
-<h2>10. Çocuklar</h2>
-<p>Oyun 13 yaşından küçük çocuklara yönelik değildir; çizgi film tarzı şiddet ve kan içerir. Çocuklardan bilerek kişisel veri
-toplamayız. Bir çocuğun kişisel veri verdiğini düşünüyorsanız bize yazın, silinmesine yardımcı olalım.</p>
+<h2>13. Çocuklar</h2>
+<p>Oyun 13 yaşından küçük çocuklara yönelik değildir; çizgi film tarzı şiddet ve kan içerir. Çocuklardan bilerek kişisel veri toplamayız. Bir
+çocuğun kişisel veri verdiğini düşünüyorsanız bize yazın, silinmesine yardımcı olalım.</p>
 
-<h2>11. İleride eklenebilecek özellikler</h2>
-<p>Kişisel veri işleyen özellikler eklersek - örneğin bulut kaydı, Google Play Oyunlar girişi, liderlik tabloları, bildirimler,
-analitik, çökme raporlama ya da başka reklam ağları - bu politikayı o özellikler yayımlanmadan <em>önce</em> güncelleriz ve
-yasanın gerektirdiği yerde oyun içinde izninizi isteriz.</p>
+<h2>14. Değişiklikler</h2>
+<p>Bu politika değişirse yeni sürüm, değişiklik oyuna ulaşmadan önce bu adreste yeni bir yürürlük tarihiyle yayımlanır.</p>
 
-<h2>12. Değişiklikler</h2>
-<p>Bu politika değişirse yeni sürüm bu adreste yeni bir yürürlük tarihiyle yayımlanır.</p>
-
-<h2>13. İletişim</h2>
+<h2>15. İletişim</h2>
 <p>Bu politika hakkında sorular ve talepler: <a href="mailto:aeroshiftgames@gmail.com">aeroshiftgames@gmail.com</a></p>
 </section>
 </main>
